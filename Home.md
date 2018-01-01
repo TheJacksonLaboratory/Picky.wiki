@@ -25,33 +25,6 @@ Picky is a structural variant pipeline for long reads developed by Genome Techno
 
 Let's assume that LAST is installed, and you have your human sample sequencer output in "LongRead.fastq".
 
-### Human lastdb construction
-```
-last-755/src/lastdb -v -P 1 hg19.lastdb hg19.fa
-```
-**NOTE**: The LAST reference database needs to be build ONCE ONLY. The hg19 primary assembly took 50 min to build on a single core with 16GB RAM.
-
-### Picky processes 
-
-We use 4 threads for the compute intensive read alignment process in this example. For faster turn-around, use more threads if your machine has more compute power.
-
-```
-# generate the bash script for processing
-./picky.pl script --fastq LongRead.fastq --thread 4 > LongRead.sh
-
-# change script to be executable
-chmod u+x LongRead.sh
-
-# start the script
-./LongRead.sh
-```
-
-At the end of the script execution, you will the SV record in the vcf file "LongRead.allsv.vcf", and the alignments in "LongRead.profile.sam".
-
-See [Oxford nanopore](Oxford-Nanopore-Sequencing-Data-Processing) and [PacBio](PacBio-Sequencing-Data-Processing) sequence data processing for more details. See [cluster support](Cluster-Support) on scaling up on a PBS cluster.
-
-**NOTE**: The public ONT dataset [Scrappie chr20 FASTA](https://github.com/nanopore-wgs-consortium/NA12878/blob/master/Genome.md#scrappie) with 277,054 reads took 2.5hr to complete using 16 cores and 20GB memory.
-
 ### Demo data 
 You could try out the public ONT dataset [Scrappie chr20 FASTA](https://github.com/nanopore-wgs-consortium/NA12878/blob/master/Genome.md#scrappie) as Picky's demonstration data.
 
@@ -70,6 +43,33 @@ curl -O http://s3.amazonaws.com/nanopore-human-wgs/na12878.chr20ScrappieFiltered
 ```
 
 You may [download the demo data results](https://github.com/TheJacksonLaboratory/Picky/tree/master/demo) for comparison or for better understanding the output without pipeline execution. (.sam excluded by file size limit.)
+
+### Human lastdb construction
+```
+last-755/src/lastdb -v -P 1 hg19.lastdb hg19.fa
+```
+**NOTE**: The LAST reference database needs to be build ONCE ONLY. The hg19 primary assembly took 50 min to build on a single core with 16GB RAM.
+
+### Picky processes 
+
+We use at least 4 threads for the compute intensive read alignment process. For faster turn-around, use more threads if your machine has more compute power.
+
+```
+# generate the bash script for processing
+./picky.pl script --fastq LongRead.fastq --thread 4 > LongRead.sh
+
+# change script to be executable
+chmod u+x LongRead.sh
+
+# start the script
+./LongRead.sh
+```
+
+At the end of the script execution, you will have the SV records in the vcf file "LongRead.allsv.vcf", and the alignments in "LongRead.profile.sam".
+
+See [Oxford nanopore](Oxford-Nanopore-Sequencing-Data-Processing) and [PacBio](PacBio-Sequencing-Data-Processing) sequence data processing for more details. See [cluster support](Cluster-Support) on scaling up on a PBS cluster.
+
+**NOTE**: The public ONT dataset [Scrappie chr20 FASTA](https://github.com/nanopore-wgs-consortium/NA12878/blob/master/Genome.md#scrappie) with 277,054 reads took 2.5hr to complete using 16 cores and 20GB memory.
 
 ## The Picky Script 
 
