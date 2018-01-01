@@ -53,9 +53,28 @@ See [Oxford nanopore](Oxford-Nanopore-Sequencing-Data-Processing) and [PacBio](P
 
 The public ONT dataset [Scrappie chr20 FASTA](https://github.com/nanopore-wgs-consortium/NA12878/blob/master/Genome.md#scrappie) with 277,054 reads took 2.5hr using 16 cores and 20GB memory.
 
+### Demo data 
+You could try out the public ONT dataset [Scrappie chr20 FASTA](https://github.com/nanopore-wgs-consortium/NA12878/blob/master/Genome.md#scrappie) as Picky's demonstration data.
+
+```
+# download faToFastq
+curl -O http://hgdownload.soe.ucsc.edu/admin/exe/linux.x86_64/faToFastq
+
+# make user executable
+chmod u+x faToFastq
+
+# download Scrappie based-called chr20 reads
+curl -O http://s3.amazonaws.com/nanopore-human-wgs/na12878.chr20ScrappieFiltered.fasta
+
+# convert fasta to fastq with default base quality 'H'
+./faToFastq -qual=H na12878.chr20ScrappieFiltered.fasta LongRead.fastq
+```
+
+You may [download the demo data results](https://github.com/TheJacksonLaboratory/Picky/tree/master/demo) for comparison or for better understanding the output without pipeline execution. (.sam excluded by file size limit.)
+
 ## The Picky Script 
 
-The generated content LongRead.sh from the previous step is as shown below and you may customize it before execution or re-execution. Depending on your installation, you have to adapt the first 3 blocks (of exports).
+The generated content LongRead.sh from the [previous step](#picky-processes) is as shown below and you may customize it before execution or re-execution. Depending on your installation, you have to adapt the first 3 blocks (of exports).
 
 ```
 # general installation
