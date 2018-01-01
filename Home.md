@@ -29,6 +29,7 @@ Let's assume that LAST is installed, and you have your human sample sequencer ou
 ```
 last-755/src/lastdb -v -P 1 hg19.lastdb hg19.fa
 ```
+**NOTE**: The LAST reference database needs to be build ONCE ONLY. The hg19 primary assembly took 50 min to build on a single core with 16GB RAM.
 
 ### Picky processes 
 
@@ -49,9 +50,7 @@ At the end of the script execution, you will the SV record in the vcf file "Long
 
 See [Oxford nanopore](Oxford-Nanopore-Sequencing-Data-Processing) and [PacBio](PacBio-Sequencing-Data-Processing) sequence data processing for more details. See [cluster support](Cluster-Support) on scaling up on a PBS cluster.
 
-### Performance 
-
-The public ONT dataset [Scrappie chr20 FASTA](https://github.com/nanopore-wgs-consortium/NA12878/blob/master/Genome.md#scrappie) with 277,054 reads took 2.5hr using 16 cores and 20GB memory.
+**NOTE**: The public ONT dataset [Scrappie chr20 FASTA](https://github.com/nanopore-wgs-consortium/NA12878/blob/master/Genome.md#scrappie) with 277,054 reads took 2.5hr to complete using 16 cores and 20GB memory.
 
 ### Demo data 
 You could try out the public ONT dataset [Scrappie chr20 FASTA](https://github.com/nanopore-wgs-consortium/NA12878/blob/master/Genome.md#scrappie) as Picky's demonstration data.
