@@ -9,9 +9,11 @@ Picky is a structural variant pipeline for long reads developed by Genome Techno
 
 3. [How do I process PacBio sequencing data for structural variants?](PacBio-Sequencing-Data-Processing)
 
-4. [What do I make of the output?](Output-Formats)
+4. [What are the picky commands?](Commands)
 
-5. [How do I scale up with my cluster?](Cluster-Support)
+5. [What do I make of the output?](Output-Formats)
+
+6. [How do I scale up with my cluster?](Cluster-Support)
 
 
 # Download

@@ -87,3 +87,27 @@ zc | i | Number of alignment candidates for this read
 zk | Z | Read alignment category.<br>MC : multiple candidates<br>SCSF : Single candidate single fragment; NOT a split read<br>SCMFSL : Single candidate multiple fragment single locus, i.e. split read aligned to a single genomic location<br>SCMFML : Single candidate multiple fragment multiple location, i.e. split read with some fragments aligned to multiple genomic locations
 zn | Z | This read alignment fragment is f&lt;i&gt;/&lt;total_fragments&gt;
 CO | Z | Comment tag is used to recorded the detected SVs for the read
+
+### Set 2 : SVs in VCF SVs (Experimental)
+
+Please refer to [Variant calling data files](https://samtools.github.io/hts-specs/) section for VCF v4.1, VCF v4.2, and VCF v4.3 specification.
+
+The specific INFO field entries reported by Picky are:
+
+Entry | Description
+:---:|-----------
+IMPRECISE/PRECISE | Indicates the confidence of the exact breakpoint positions (bp).
+SVMETHOD= | "picky"; SV detection method
+END= | The position (bp) of the second breakpoint of the reported SV.
+SVTYPE=	| The type of the SV.<br>[DEL,INS,DUP, and BND]
+RE= | Number of reads supporting the reported SV.
+RNAMES= | A comma separated list of read names that support the reported SV. 
+SVLEN= | Indicates the length of SVs.
+CIPOS= | Confidence interval around POS.
+CIEND= | Confidence interval around END.
+NOTE= | Additional notes on called SV.
+ISVTYPE= | Internal type of structural variant supporting the reported SV separated by comma and suffix with "(&lt;number of read support&gt;)".<br>Internal type = [DEL,INS,INDEL,TDC,TDSR,TTLC,INV]
+BERS= | Breakend replacement string; replicate of ALT for float tip in IGV.
+
+
+
