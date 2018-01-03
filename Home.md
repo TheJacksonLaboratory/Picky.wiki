@@ -51,6 +51,10 @@ You may [download the demo data results](https://github.com/TheJacksonLaboratory
 last-755/src/lastdb -v -P 1 hg19.lastdb hg19.fa
 ```
 **NOTE**: The LAST reference database needs to be build ONCE ONLY. The hg19 primary assembly took 50 min to build on a single core with 16GB RAM.
+```
+samtools dict -H hg19.fa > hg19.seq.dict
+```
+**NOTE**: The sequence dictionary needs to be build ONCE ONLY. It is used by picky callSV to generate .sam file header.
 
 ### Picky processes 
 
