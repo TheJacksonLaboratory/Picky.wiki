@@ -1,7 +1,7 @@
 Welcome to the Picky wiki!
 
 # What is Picky?
-Picky is a structural variant pipeline for long reads developed by Genome Technologies, The Jackson Laboratory. Picky was initially designed for Oxford Nanopore long reads, but will also work for PacBio reads. Picky uses [LAST](http://last.cbrc.jp/) to generate all possible alignments for a read, and 'pick' the representative alignments with a greedy algorithm instead of using last-split. Picky's picking does not assume colinearity nor mandate that each read base must only be aligned to at most a single genomic location.
+Picky is a structural variant pipeline for long reads developed by Genome Technologies, The Jackson Laboratory. Picky was initially designed for Oxford Nanopore long reads, but will also work for PacBio reads. Picky uses [LAST](http://last.cbrc.jp/) to generate all possible High-scoring Segment Pairs (HSPs) for a read, and 'pick'-and-stitch the segments into the representative alignments with a greedy algorithm instead of using last-split. Picky's picking does not assume colinearity nor mandate that each read base must only be aligned to at most a single genomic location.
 
 1. [Why build another structural variant pipeline?](Motivations)
 
@@ -15,6 +15,7 @@ Picky is a structural variant pipeline for long reads developed by Genome Techno
 
 6. [How do I scale up with my cluster?](Cluster-Support)
 
+7. [Tell me more about how Picky works!](Picky-Schematics-and-Internals)
 
 # Download
 
