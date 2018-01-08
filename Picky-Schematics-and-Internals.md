@@ -11,7 +11,7 @@ As always, the devils are in the details.
 
 Picky uses the LAST aligner (v755) to produce all High-scoring Segment Pairs (HSPs) of each nanopore read against the human genome (hg19). HSP is defined as A High-scoring Segment Pair (HSP) is a local alignment with no (large) gaps that achieves one of the highest alignment scores in a given search in in [BLAST glossary](https://www.ncbi.nlm.nih.gov/books/NBK62051/). For high sensitivity, we adopted the scoring scheme (reward = 1, penalty = -1, gap open = 0, gap extension = 2) used in [NCBI megaBLAST](https://www.ncbi.nlm.nih.gov/books/NBK279678/).
 
-**NOTE**: With the retirement of ONT 2D read technology and the constant improvement in ONT 1D read technology, the recommended scoring scheme is now reward = 3, penalty = -1, gap open = 2, gap extension = 1) supported by NCBI Blastn.
+**NOTE**: With the retirement of ONT 2D read technology and the constant improvement in ONT 1D read technology, the recommended scoring scheme is now reward = 3, penalty = -1, gap open = 2, and gap extension = 1 supported by NCBI Blastn.
 
 **NOTE**: If you are obsess with squeezing out the last ounce of base information, you will have to carefully evaluate your sequencing data characteristics. There are numerous variables that subtlely impact the scoring scheme.
 
@@ -67,7 +67,7 @@ Translating these observations into implementation, we first identify the best s
 
 #### Collating the HSPs to reduce the combinatorial space
 
-Furthermore, rather than assuming reference segment colinearity, we place this assumption on the read segments. This relaxes the constraints that other aligners have which work well for a "normal" genome, but is likely too strong for a messy up genome in cancer sample. With the emphasis on read coordinate, we group segments into representative segment groups based on their read coordinates to speed up processing. Specifically, a representative segment group may contain three subgroups, namely ‘*exact*’, ‘*subset*’, ‘*similar*’.
+Furthermore, rather than assuming reference segment colinearity, we place this assumption on the read segments. This relaxes the constraints that other aligners have which work well for a "normal" genome, but is likely too strong for a mess up cancer genome. With the emphasis on read coordinate, we group segments into representative segment groups based on their read coordinates to speed up processing. Specifically, a representative segment group may contain three subgroups, namely ‘*exact*’, ‘*subset*’, ‘*similar*’.
 * Segments in subgroup ‘*exact*’ share the exact read start and end coordinates although their genomic coordinates differ.
 * Subgroup ‘*subset*’ contains segment where its read coordinates are just a sub-span of the representative segment for the segment group.
 * Members of subgroup ‘*similar*’ have 95% reciprocal overlap and %identity difference <= 5 with respect to the group’s representative segment.
@@ -76,7 +76,7 @@ Furthermore, rather than assuming reference segment colinearity, we place this a
 
 Even with compressed filtered segment groups, performing the combinatorial seed-and-extend search for read alignment can be slow. Thus, instead of exploring linking with every segment groups as seeds, we designate the segment groups whose EG2=EG2<sub>best</sub> as the seeds because linked alignment extension generated with them are most likely to be significant.
 
-When there are multiple seeds, i.e. multiple segment groups with the same EG2 values, the seeds are most often part of the high scoring linked alignment extension(s). It is logical that segments that constitute a significant linked alignment extension should all be significant. To reduce computation resource, Picky performs the seed-and-extend with the top 200 of the seeds whenever there 5 or more seeds.
+When there are multiple seeds, i.e. multiple segment groups with the same EG2 values, the seeds are most often part of the high scoring linked alignment extension(s). It is logical that segments that constitute a significant linked alignment extension should all be likely significant. To reduce computation resource, Picky performs the seed-and-extend with the top 200 of the seeds whenever there 5 or more seeds.
 
 Conversely, with limited number of seeds, Picky performs the seed-and-extend with the seed(s) and some bins of the non-seed segment groups. The segment groups are binned as follow:
 * Bin #1: segment groups with EG2 = 0 (alignment score>=925)
@@ -85,7 +85,7 @@ Conversely, with limited number of seeds, Picky performs the seed-and-extend wit
 * Bin #4: segment groups with 1e-200 < EG2 <= 1e-100 (alignment score>=334)
 * Bin #5: segment groups with 1e-100 < EG2 <= 1e-50 (alignment score>=191)
 
-Bin #1 is always considered in the linking minimally, with the successive inclusion of the 4 remaining segment group bins (i.e. Bin #2, #3, #4 and finally #5), as long as the total number of non-seed segment groups do not exceed 100. The limit of 100 is abitrary but has worked for us. 
+Bin #1 is always considered in the linking, with the successive inclusion of the 4 remaining segment group bins (i.e. Bin #2, #3, #4 and finally #5), as long as the total number of non-seed segment groups do not exceed 100. The limit of 100 is abitrary to put a bound on the compute time but has worked for us. 
 
 #### Linking criteria
 
@@ -98,7 +98,7 @@ A linked alignment extension has to cover at least 70% of the read, i.e. 70% of 
 
 ### 2.4 Linked alignment extensions / putative read alignments.
 
-At the end of the seed-and-extend process, there will be various possible read alignments scenarios based on the implementation choices above. To better understand the code and some of the output, you likely have to familiarize yourself with the *finer granularity* of read classification based on its linked alignment extension(s).
+At the end of the seed-and-extend process, there will be various possible read alignments scenarios based on the implementation choices above. To better understand some of the output and possibly the code, you likely have to get acquitance with the *finer granularity* of read classification based on its linked alignment extension(s).
 * There is no linked alignment extension reported, and the read is classified as "*without candidate*".
 * Multiple linked alignment extensions are reported, and the read is classified as "*multi-candidates*" (MC) read.
 * Only a single linked alignment extension is reported, and the read is classified as "*single-candidate*" (SC) read. SC reads can be further sub-classified as follow:
