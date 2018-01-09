@@ -11,7 +11,7 @@ As always, the devils are in the details.
 
 Picky uses the LAST aligner (v755) to produce all High-scoring Segment Pairs (HSPs) of each nanopore read against the human genome (hg19). HSP is defined as A High-scoring Segment Pair (HSP) is a local alignment with no (large) gaps that achieves one of the highest alignment scores in a given search in in [BLAST glossary](https://www.ncbi.nlm.nih.gov/books/NBK62051/). For high sensitivity, we adopted the scoring scheme (reward = 1, penalty = -1, gap open = 0, gap extension = 2) used in [NCBI megaBLAST](https://www.ncbi.nlm.nih.gov/books/NBK279678/).
 
-**NOTE**: With the retirement of ONT 2D read technology and the constant improvement in ONT 1D read technology, the recommended scoring scheme is now reward = 3, penalty = -1, gap open = 2, and gap extension = 1 supported by NCBI Blastn.
+**NOTE**: For ONT 1D read technology, the recommended scoring scheme is reward = 3, penalty = -1, gap open = 2, and gap extension = 1 supported by NCBI Blastn.
 
 **NOTE**: If you are obsess with squeezing out the last ounce of base information, you will have to carefully evaluate your sequencing data characteristics. There are numerous variables that subtlely impact the scoring scheme.
 
