@@ -23,6 +23,19 @@ Picky is a structural variant pipeline for long reads developed by Genome Techno
 
 [Latest LAST release](http://last.cbrc.jp/)
 
+# Installation
+
+We have run Picky and LAST successfully on Linux (CentOS, Ubuntu) and Mac (El Capitan v10.11.6) system .
+
+Picky is a Perl script with a collection of Perl modules. Just having a copy of them downloaded from GitHub to a machine with Perl interpreter pre-installed would be sufficient. (~few minutes) 
+
+### PERL
+
+Please visit the [Perl website](https://www.perl.org/) should you need Perl for your computer. Picky has been run with Perl v5.10.1 to v5.18.2 successfully.
+
+### LAST
+
+Please visit LAST website for [LAST installation and/or build instructions](http://last.cbrc.jp/doc/last.html). (~10 minutes if you need to build LAST.)
 
 # Quick start
 
