@@ -17,6 +17,8 @@ Picky is a structural variant pipeline for long reads developed by Genome Techno
 
 7. [Tell me more about how Picky works!](Picky-Schematics-and-Internals)
 
+8. [How do I use my favorite aligner instead?](Using-an-Alternative-Aligner)
+
 # Download
 
 [Picky release](https://github.com/TheJacksonLaboratory/Picky/releases)
