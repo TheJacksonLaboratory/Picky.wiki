@@ -55,7 +55,7 @@ export RUN=LongRead
 time (${NGMLR} -t ${NTHREADS} -r ${LASTALDBFASTA} -q ${RUN}.fastq -o ${RUN}.ngmlr.sam -x ont)
 
 # STEP 2 call SVs - CHANGED
-time (tail -n +2 ${RUN}.ngmlr.sam | ${PICKY} callSV --oprefix ${RUN} --exclude=chrM)
+time (tail -n +2 ${RUN}.ngmlr.sam | ${PICKY} sam2align | ${PICKY} callSV --oprefix ${RUN} --exclude=chrM)
 
 # STEP 3 generate VCF format
 ${PICKY} xls2vcf --xls ${RUN}.profile.DEL.xls --xls ${RUN}.profile.INS.xls --xls ${RUN}.profile.INDEL.xls --xls ${RUN}.profile.INV.xls --xls ${RUN}.profile.TTLC.xls --xls ${RUN}.profile.TDSR.xls --xls ${RUN}.profile.TDC.xls > ${RUN}.allsv.vcf
@@ -83,7 +83,7 @@ export RUN=LongRead
 time (${MINIMAP2} -t ${NTHREADS} -ax map-ont ${LASTALDBFASTA} ${RUN}.fastq > ${RUN}.minimap2.sam)
 
 # STEP 2 call SVs - CHANGED
-time (cat ${RUN}.minimap2.sam | ${PICKY} callSV --oprefix ${RUN} --exclude=chrM)
+time (cat ${RUN}.minimap2.sam | ${PICKY} sam2align | ${PICKY} callSV --oprefix ${RUN} --exclude=chrM)
 
 # STEP 3 generate VCF format
 ${PICKY} xls2vcf --xls ${RUN}.profile.DEL.xls --xls ${RUN}.profile.INS.xls --xls ${RUN}.profile.INDEL.xls --xls ${RUN}.profile.INV.xls --xls ${RUN}.profile.TTLC.xls --xls ${RUN}.profile.TDSR.xls --xls ${RUN}.profile.TDC.xls > ${RUN}.allsv.vcf
